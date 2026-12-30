@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+:root{--red:#c8231c;--cream:#fff3de;--gold:#ffc247;--ink:#1a0d08}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:transparent;color:var(--cream);font-family:Mont,"Noto Color Emoji"}
+.abs{position:absolute;left:0;width:1080px;text-align:center}
+#shade{position:absolute;inset:0;background:linear-gradient(#1a0d08cc 0,#1a0d0899 24%,#1a0d0800 42%)}
+#tag{top:150px;font:400 44px Anton;letter-spacing:.14em;text-indent:.14em}
+#tag i{display:block;width:72px;height:6px;background:var(--red);margin:14px auto 0}
+.hook{top:270px;font:400 118px/1.16 Anton,"Noto Color Emoji";text-shadow:0 4px 22px #1a0d08cc,0 2px 3px #1a0d08}
+.line{display:block;white-space:nowrap}
+.w{display:inline-block;margin:0 .02em}
+.k{color:var(--gold)}
+/* end card */
+#panel{position:absolute;inset:0;background:linear-gradient(#1a0d0800 26%,#1a0d08e6 44%,#1a0d08 54%)}
+#brand{top:735px;font:400 168px/1.1 Anton;letter-spacing:.03em}
+#tagline{top:935px;font:800 42px/1.2 Mont;color:var(--gold)}
+#wa{top:1030px}
+#wa div{display:inline-block;background:var(--red);border-radius:28px;padding:20px 48px 22px}
+#wa small{display:block;font:800 36px/1.2 Mont,"Noto Color Emoji";letter-spacing:.04em}
+#wa b{display:block;font:400 112px/1.12 Anton;letter-spacing:.02em;white-space:nowrap}
+#days{top:1288px;display:flex;justify-content:center;gap:90px}
+#days small{display:block;font:700 34px/1.3 Mont;letter-spacing:.04em}
+#days b{display:block;font:400 64px/1.2 Anton}
+#cta{top:1455px;font:400 72px/1.2 Anton;color:var(--gold)}
+</style>
+<div id="shade"></div><div id="tag" class="abs">DAPOBIEHA<i></i></div>
+<div id="hooks"></div>
+<div id="end"><div id="panel"></div>
+<div id="brand" class="abs e" data-t="23.3">DAPOBIEHA</div>
+<div id="tagline" class="abs e" data-t="23.7">BAKSO SEDAP, PUAS MENIKMATI!</div>
+<div id="wa" class="abs e" data-t="24.1"><div><small>📲 WHATSAPP ORDER:</small><b>014-588 1817</b></div></div>
+<div id="days" class="abs e" data-t="24.6"><div><small>OPEN ORDER:</small><b>AHAD – RABU</b></div><div><small>COD:</small><b>SETIAP KHAMIS</b></div></div>
+<div id="cta" class="abs e" data-t="25.1">JOM ORDER SEKARANG!</div></div>
+<script>
+const CUTS=[0,4,9,16,23,30];
+const HOOKS=[["WEH!","KORANG PEMINAT","*BAKSO?"],["TENGOK","*KUAH *DIA… 🤤"],["*BAKSO YANG BUAT","KORANG TERINGIN!"],["SEKALI TENGOK,","*TERUS *NAK *ORDER!"]];
+const $=s=>document.querySelector(s),cl=x=>Math.min(1,Math.max(0,x)),out=x=>1-Math.pow(1-cl(x),3);
+HOOKS.forEach((ls,i)=>{const d=document.createElement('div');d.className='abs hook';d.id='h'+i;
+ ls.forEach(l=>{const s=document.createElement('span');s.className='line';l.split(' ').forEach(w=>{const b=document.createElement('span');b.className='w'+(w[0]=='*'?' k':'');b.textContent=w.replace('*','');s.append(b,' ')});d.append(s)});$('#hooks').append(d)});
+window.seek=t=>{
+ const end=t>=CUTS[4];$('#end').style.display=end?'':'none';$('#shade').style.display=$('#tag').style.display=end?'none':'';
+ HOOKS.forEach((_,i)=>{const el=$('#h'+i),a=CUTS[i],z=CUTS[i+1];el.style.display=t>=a&&t<z?'':'none';
+  // first hook is already on screen at frame 0, so the thumbnail and a paused feed both read
+  el.style.opacity=1-cl((t-(z-.25))/.2);
+  el.querySelectorAll('.w').forEach((w,n)=>{const p=i==0&&n==0?1:out((t-a-.1-n*.13)/.28);w.style.opacity=p;w.style.transform=`translateY(${(1-p)*46}px)`})});
+ document.querySelectorAll('.e').forEach(e=>{const p=out((t-e.dataset.t)/.4);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*50}px)`});
+ // one calm pulse per second on the number, on the beat
+ const u=(t-26)%1;$('#wa div').style.transform=t>=26&&t<29.5?`scale(${1+.03*Math.sin(Math.PI*cl(u/.45))})`:'';
+};
+</script>
