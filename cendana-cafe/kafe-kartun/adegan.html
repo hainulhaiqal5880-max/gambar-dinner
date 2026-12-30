@@ -6,7 +6,7 @@ body{margin:0;background:#222}</style>
 <script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script>
 <script type="module">
 import * as T from 'three';
-import {cv,brush,P,el,line,INK,rnd,orang,pokok,kereta} from './lukis.js';
+import {cv,brush,P,el,line,INK,rnd,orang,pokok,kereta,nasiLemak} from './lukis.js';
 import CAPS from './kapsyen.js';
 const W=1080,H=1920,DIN='#2f8f9c';
 const load=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
@@ -85,11 +85,7 @@ const wafel=draw(420,260,c=>{P(c,el(210,196,196,50),{fill:'#f6f1e6',lw:14});P(c,
 const longgok=[[bungkus,.42,.42,18.82,.2],[bungkus,.42,.42,19.12,.22],[bungkus,.42,.42,18.97,.5],[gk,.28,.43,20.02,.21],[gk,.28,.43,20.28,.22],[wafel,.56,.35,19.56,.15]].map(([t,w,h,x,y],i)=>plane(t,w,h,x,TOP+y,TZ+.02+i*.012,{order:5+i}));
 if(ROS)plane(gh,.32,.49,24.62,TOP+.24,TZ+.02,{order:5});else{plane(gh,.4,.61,24.02,TOP+.3,TZ+.1,{order:5});plane(wafel,.62,.38,23.38,TOP+.17,TZ+.05,{order:5});plane(go,.3,.46,24.72,TOP+.22,TZ,{order:5})}
 // open nasi lemak packet for Kak Ros, unopened ones beside it
-const lemak=draw(700,420,c=>{P(c,c=>{c.moveTo(20,290);c.lineTo(170,196);c.lineTo(540,190);c.lineTo(684,280);c.lineTo(560,398);c.lineTo(130,402);c.closePath()},{fill:'#c9ab7d',lw:15});P(c,c=>{c.moveTo(96,292);c.lineTo(200,220);c.lineTo(512,216);c.lineTo(610,284);c.lineTo(520,366);c.lineTo(168,370);c.closePath()},{fill:'#5f9a4a',lw:10});
- P(c,c=>{c.moveTo(196,310);c.bezierCurveTo(196,120,470,110,480,304);c.quadraticCurveTo(340,350,196,310)},{fill:'#fffdf4',lw:14});for(let i=0;i<16;i++)P(c,line(236+i*13,250+(i*29)%50,244+i*13,244+(i*29)%50),{lw:5,st:'#d8d2be'});
- P(c,c=>{c.moveTo(270,176);c.bezierCurveTo(290,120,400,118,424,178);c.bezierCurveTo(440,226,384,214,372,240);c.bezierCurveTo(340,214,318,250,300,212);c.bezierCurveTo(276,216,262,200,270,176)},{fill:'#c2321c',lw:11});P(c,line(312,160,350,152),{lw:8,st:'#ef8a5c'});
- P(c,el(500,290,62,46),{fill:'#fff',lw:12});P(c,el(504,292,29,25),{fill:'#f2b632',lw:7});for(let i=0;i<3;i++){P(c,el(150+i*24,308+i*14,34,22),{fill:'#cfe6a4',lw:9,st:'#3f7a34'})}
- for(const [x,y] of [[404,322],[428,338],[380,340]])P(c,el(x,y,13,9),{fill:'#b8702e',lw:6})});
+const lemak=draw(700,420,nasiLemak);
 const pl=ROS&&plane(lemak,.86,.516,24.0,TOP+.255,TZ+.12,{order:7});if(ROS){plane(bungkus,.4,.4,23.3,TOP+.18,TZ,{order:5});plane(bungkus,.36,.36,23.1,TOP+.17,TZ+.05,{order:6})}
 const kunci=draw(260,420,c=>{P(c,el(130,90,58,58),{lw:30});P(c,el(130,90,58,58),{lw:13,st:'#cfd6de'});P(c,c=>c.roundRect(84,150,92,150,26),{fill:'#2b2430',lw:13});P(c,el(130,200,13,13),{fill:'#c93a12',lw:5});P(c,line(130,300,130,400),{lw:30});P(c,line(130,300,130,400),{lw:14,st:'#cfd6de'})});const kc=plane(kunci,.32,.52,.6,1.5,.14,{order:4});
 const soal=draw(300,400,c=>{c.font='400 340px Anton';c.textAlign='center';c.lineJoin='round';c.lineWidth=36;c.strokeStyle=INK;c.strokeText('?',150,340);c.fillStyle='#eab64a';c.fillText('?',150,340)}),q=[plane(soal,.36,.48,23.2,2.45,.1,{order:4}),plane(soal,.28,.37,24.85,2.6,.1,{order:4})];

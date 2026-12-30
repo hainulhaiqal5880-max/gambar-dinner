@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:Mont;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+body{margin:0}</style><canvas id=k width=1080 height=1920></canvas><script type=module>
+import {orang,nasiLemak,P,el,line} from './lukis.js';
+const c=k.getContext('2d'),W=1080,H=1920,load=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s}),cv=(w,h,f)=>{const a=document.createElement('canvas');a.width=w;a.height=h;f(a.getContext('2d'));return a};
+await Promise.all([document.fonts.load('40px Anton'),document.fonts.load('800 40px Mont')]);
+const [bg,logo]=await Promise.all([load('assets/klip/bengkel/040.jpg'),load('assets/logo.png')]);
+// real workshop, softly out of focus
+c.filter='blur(2px)';c.drawImage(bg,0,0,692,1230,-10,-10,W+20,H+20);c.filter='none';
+let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#141b2bd0');g.addColorStop(.42,'#141b2bb8');g.addColorStop(.56,'#141b2b40');g.addColorStop(.8,'#141b2b22');g.addColorStop(1,'#141b2bcc');c.fillStyle=g;c.fillRect(0,0,W,H);
+// headline
+c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+const T=(s,x,y,px,col,rot=0)=>{c.save();c.translate(x,y);c.rotate(rot);c.font=`400 ${px}px Anton`;c.shadowColor='#0009';c.shadowBlur=18;c.shadowOffsetY=8;c.lineWidth=px*.13;c.strokeStyle='#120810';c.strokeText(s,0,0);c.shadowColor='transparent';c.fillStyle=col;c.fillText(s,0,0);c.restore()};
+const lw=200,lh=lw*logo.height/logo.width;c.drawImage(logo,W/2-lw/2,250,lw,lh);
+T('SERVIS KERETA, DAPAT',W/2,465,98,'#fdf3da');T('NASI LEMAK',W/2,644,216,'#eab64a');
+// characters
+const O=(n,s,x,y,k)=>c.drawImage(cv(800,1200,q=>orang(q,n,s)),x,y,800*k,1200*k);
+O('man',{eyes:'besar',look:[8,14],mouth:'o',arms:'pipi',bob:0},-45,810,.78);
+O('ros',{eyes:'tutup',mouth:'gelak',arms:'pipi',bob:0},503,810,.78);
+// FREE burst
+c.save();c.translate(W/2,868);c.rotate(-.1);P(c,c=>{for(let i=0;i<32;i++){const a=i*Math.PI/16,r=i%2?122:148;c[i?'lineTo':'moveTo'](Math.sin(a)*r*1.12,-Math.cos(a)*r*.86)}c.closePath()},{fill:'#c93a12',lw:14});c.restore();T('FREE!',W/2,872,112,'#fff',-.1);
+// table + packet
+c.fillStyle='#b5652a';c.fillRect(0,1500,W,420);for(let i=0;i<9;i++)P(c,line(0,1540+i*44,W,1546+i*44),{lw:5,st:'#8f4a1c'});P(c,line(-20,1500,W+20,1500),{lw:18});
+const nl=cv(700,420,nasiLemak);c.drawImage(nl,W/2-370,1235,740,444);
+// location
+P(c,c=>c.roundRect(190,1696,700,116,32),{fill:'#8c1d3f',lw:10,st:'#d9a65c'});c.fillStyle='#fdf3da';c.font='400 76px Anton';c.fillText('DI PERODUA KEMAMAN',W/2,1765);
+window.sedia=true</script>

@@ -1,0 +1,4 @@
+// node cover.js cover.jpg  -> kulit video 1080x1920
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');(async()=>{
+const M={'.js':'text/javascript','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'},s=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':M[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.error(e.message);process.exit(1)});await p.goto(`http://127.0.0.1:${s.address().port}/cover.html`);await p.waitForFunction(()=>window.sedia,null,{timeout:20000});await p.screenshot({path:process.argv[2],type:'jpeg',quality:94});await b.close();s.close()})();

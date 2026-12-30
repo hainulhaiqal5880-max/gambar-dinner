@@ -10,3 +10,4 @@
 - `assets/logo.png` dikeluarkan daripada foto papan menu. Gantikan dengan fail logo asal bila ada.
 - `assets/klip/` potongan video sebenar kafe. Nama menu diambil daripada papan menu di premis.
 - Suara dan muzik: ElevenLabs (Azlan, eleven_v4; eleven_music_v2_5, disunting ke 30 s).
+- Kulit video: `node cover.js cover-kak-ros.jpg` (susun atur dalam `cover.html`).
