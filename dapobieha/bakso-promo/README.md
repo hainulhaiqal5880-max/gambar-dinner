@@ -2,10 +2,16 @@
 
 1080×1920, 30 fps, untuk TikTok, Instagram Reels dan Facebook Reels.
 
-**Status:** teks, end card, muzik dan editing siap. Menunggu gambar/video bakso sebenar.
-`preview-tanpa-footage.mp4` ialah pratonton susunan sahaja, bukan untuk dipos.
+| Fail | Guna |
+|---|---|
+| `dapobieha-bakso-30s-sambal.mp4` | Versi disyorkan: Scene 2 "TENGOK SAMBAL DIA…", sepadan dengan gambar |
+| `dapobieha-bakso-30s-kuah.mp4` | Versi teks asal: Scene 2 "TENGOK KUAH DIA…" |
+| `cover.jpg` | Gambar cover dengan tajuk video |
 
-## Klip yang diperlukan
+Dibina daripada dua gambar produk sebenar dengan `./build-foto.sh`. Gambar asal tiada kuah dituang atau sudu mengangkat bakso,
+jadi Scene 2 dan 4 guna close-up. Kalau ada klip video nanti, ikut panduan di bawah.
+
+## Kalau nak naik taraf dengan klip video
 
 | Fail dalam `footage/` | Masa | Rakam apa | Panjang minimum |
 |---|---|---|---|
@@ -25,7 +31,7 @@ Letak makanan di **separuh bawah** bingkai, sebab teks duduk di bahagian atas. U
     ./build.sh                          # hasil: dapobieha-bakso-30s.mp4
     START2=1.5 SLOW2=0.5 ./build.sh     # scene 2 mula pada 1.5 s, kelajuan separuh
 
-Perlu ffmpeg, Node dan Playwright (Chromium).
+Perlu ffmpeg, Node dan Playwright (Chromium). `build-foto.sh` juga perlu Python dengan OpenCV.
 
 ## Caption cadangan
 
@@ -41,7 +47,7 @@ Perlu ffmpeg, Node dan Playwright (Chromium).
 
 ## Nota
 
-- DAPOBIEHA ditulis sebagai teks biasa, tiada logo direka. Kalau ada logo rasmi, ia boleh menggantikan teks itu.
-- Warna: merah `#c8231c`, krim `#fff3de`, kuning `#ffc247`, coklat gelap `#1a0d08`. Font: Anton dan Montserrat (lesen dalam `fonts/`).
+- Logo rasmi (`logo-asal.jpg`) hanya dipotong bulat dan dibesarkan menjadi `logo.png`, tidak dilukis semula. Fail asal kecil (591×420); versi lebih besar akan nampak lebih tajam.
+- Warna: coklat `#5a3828` dan krim `#faf2e7` dari logo, merah sambal `#c93a12`, kuning `#ffcf6b`. Font: Anton dan Montserrat (lesen dalam `fonts/`).
 - Muzik `audio/music.mp3` dijana dengan ElevenLabs Music, instrumental, 30 s. Semak terma pelan anda sebelum guna untuk iklan berbayar.
 - Pembetulan warna sangat ringan sahaja, supaya bakso kekal seperti produk sebenar.

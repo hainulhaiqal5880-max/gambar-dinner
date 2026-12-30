@@ -31,24 +31,24 @@ scene(){
   o="$TMP/s$i.mp4"; enc=(-frames:v "$n" -an -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p "$o")
   if [ -z "$f" ]; then
     ffmpeg -v error -y -f lavfi -i "color=0x4a2c1c:s=1080x1920:r=$FPS:d=$dur" -vf "vignette=PI/4,\
-drawtext=font=DejaVu Sans:text='PREVIEW - MASUKKAN KLIP SEBENAR':fontsize=34:fontcolor=white@0.6:x=(w-tw)/2:y=$([ $i = 5 ] && echo 400 || echo 1010),\
-drawtext=font=DejaVu Sans:text='${LABELS[$k]}':fontsize=50:fontcolor=white@0.85:x=(w-tw)/2:y=$([ $i = 5 ] && echo 460 || echo 1070)" "${enc[@]}"
+drawtext=font=DejaVu Sans:text='PREVIEW - MASUKKAN KLIP SEBENAR':fontsize=34:fontcolor=white@0.6:x=(w-tw)/2:y=$([ $i = 5 ] && echo 200 || echo 1010),\
+drawtext=font=DejaVu Sans:text='${LABELS[$k]}':fontsize=50:fontcolor=white@0.85:x=(w-tw)/2:y=$([ $i = 5 ] && echo 260 || echo 1070)" "${enc[@]}"
     return
   fi
   h=1920; pos="(ih-oh)/2"
   # scene 5: the food fills the area above the order details
-  [ $i = 5 ] && h=1000 && pos="(ih-oh)/2"
+  [ $i = 5 ] && h=700 && pos="(ih-oh)/2"
   z0=1; [ $tight = 1 ] && z0=1.35
   case "${f,,}" in
   *.mp4|*.mov)
     s="START$i"; v="SLOW$i"; sp=${!v:-1}
     len=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
     python3 -c "import sys; sys.exit(0 if ($len-${!s:-0})/$sp >= $dur else 1)" || echo "AMARAN: $f pendek untuk scene$i (perlu ${dur}s); frame akhir akan dibekukan"
-    ffmpeg -v error -y -ss "${!s:-0}" -i "$f" -vf "setpts=(PTS-STARTPTS)/$sp,fps=$FPS,scale=w=ceil(1080*$z0/2)*2:h=ceil($h*$z0/2)*2:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:$h:(iw-ow)/2:$pos,setsar=1,$GRADE,pad=1080:1920:0:0:0x1a0d08,tpad=stop_mode=clone:stop_duration=$dur" "${enc[@]}" ;;
+    ffmpeg -v error -y -ss "${!s:-0}" -i "$f" -vf "setpts=(PTS-STARTPTS)/$sp,fps=$FPS,scale=w=ceil(1080*$z0/2)*2:h=ceil($h*$z0/2)*2:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:$h:(iw-ow)/2:$pos,setsar=1,$GRADE,pad=1080:1920:0:0:0xfaf2e7,tpad=stop_mode=clone:stop_duration=$dur" "${enc[@]}" ;;
   *)
     # slow push in on odd scenes, pull out on even ones; 2x supersampled so it does not jitter
     z="$z0+0.10*on/$n"; [ $((i%2)) = 0 ] && z="$z0+0.10-0.10*on/$n"
-    ffmpeg -v error -y -i "$f" -vf "scale=2160:$((h*2)):force_original_aspect_ratio=increase:flags=lanczos,crop=2160:$((h*2)):(iw-ow)/2:$pos,setsar=1,zoompan=z='$z':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=$n:s=1080x$h:fps=$FPS,$GRADE,pad=1080:1920:0:0:0x1a0d08" "${enc[@]}" ;;
+    ffmpeg -v error -y -i "$f" -vf "scale=2160:$((h*2)):force_original_aspect_ratio=increase:flags=lanczos,crop=2160:$((h*2)):(iw-ow)/2:$pos,setsar=1,zoompan=z='$z':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=$n:s=1080x$h:fps=$FPS,$GRADE,pad=1080:1920:0:0:0xfaf2e7" "${enc[@]}" ;;
   esac
 }
 
