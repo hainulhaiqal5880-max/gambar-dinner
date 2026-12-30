@@ -1,6 +1,6 @@
 """Adds comic pauses to the voice, mixes it over the ducked music, and writes caption times (kapsyen.js)."""
 import subprocess,json,wave,sys,numpy as np
-FREE=sys.argv[1:]==['free']  # versi tawaran nasi lemak free
+FREE=sys.argv[1:] in (['free'],['suasana'])  # versi tawaran nasi lemak free
 PAUSE=[(2.2,.3),(4.65,.4),(7.05,.4),(7.95,.35),(8.74,.45),(9.75,.5),(10.8,.5),(12.8,.7),(15.7,.6),(19.28,.15),(20.8,.3)]  # (cut in the original, added silence)
 W="""Weh,|.08|.48;tengah|.64|.88;tunggu|.92|1.12;kereta|1.16|1.36;servis?|1.44|2.16;Abang Man|2.4|2.72;kata,|2.76|3.32;tunggu|3.52|3.68;kejap je.|3.8|4.6
 Lepas tu,|4.8|5.48;dia jumpa|5.6|5.96;Cendana|6|6.32;Cafe.|6.36|6.96;Nasi lemak.|7.2|7.9;Waffle.|8.08|8.7;Air balang.|8.88|9.68;Kereta|9.92|10.16;dah siap.|10.2|10.75

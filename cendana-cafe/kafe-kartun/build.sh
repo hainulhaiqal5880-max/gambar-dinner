@@ -3,8 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-VERSI=${1:-servis}; export VERSI   # servis | free
+VERSI=${1:-servis}; export VERSI   # servis | free | suasana
 OUT=cendana-cafe-kartun-30s.mp4; [ "$VERSI" = free ] && OUT=cendana-cafe-nasi-lemak-free-30s.mp4
+[ "$VERSI" = suasana ] && OUT=cendana-cafe-suasana-servis-30s.mp4
 python3 masa.py "$VERSI"
 node render.js "$TMP/v.mp4"
 ffmpeg -v error -y -i "$TMP/v.mp4" -i audio/campuran.wav -c:v copy -c:a aac -b:a 192k -t 30 -movflags +faststart "$OUT"
