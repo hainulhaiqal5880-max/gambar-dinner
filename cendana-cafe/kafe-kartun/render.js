@@ -10,7 +10,7 @@ const [,,out,only]=process.argv,FPS=30,N=900,W=4,MIME={'.js':'text/javascript','
  const bs=[];await Promise.all([...Array(Math.min(W,fr.length)).keys()].map(async k=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});bs.push(b);const p=await b.newPage();
   p.on('pageerror',e=>{console.error('PAGE',e.message);process.exit(1)});p.on('console',m=>{if(m.type()=='error')console.error(m.text())});
-  await p.goto(`http://127.0.0.1:${srv.address().port}/adegan.html`);await p.waitForFunction(()=>window.sedia,null,{timeout:60000});
+  await p.goto(`http://127.0.0.1:${srv.address().port}/adegan.html?${process.env.VERSI||''}`);await p.waitForFunction(()=>window.sedia,null,{timeout:60000});
   for(let i=k;i<fr.length;i+=W){const d=Buffer.from((await p.evaluate(t=>lukisFrame(t),fr[i]/FPS)).split(',')[1],'base64');
    if(only)fs.writeFileSync(path.join(out,String(fr[i]).padStart(4,'0')+'.jpg'),d);
    else{done.set(i,d);while(done.has(next)){if(!ff.stdin.write(done.get(next)))await new Promise(r=>ff.stdin.once('drain',r));done.delete(next++)}}}}));

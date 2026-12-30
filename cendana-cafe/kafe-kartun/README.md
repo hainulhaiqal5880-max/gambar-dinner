@@ -2,6 +2,7 @@
 
 `cendana-cafe-kartun-30s.mp4` (1080×1920, 30 fps) dan `cover.jpg`. Cerita: Abang Man tunggu kereta servis, jumpa Cendana Cafe, tak nak balik.
 
+- `cendana-cafe-nasi-lemak-free-30s.mp4`: penutup tawaran nasi lemak free untuk pelanggan servis (`bash build.sh free`).
 - Bina semula: `bash build.sh`. Semak babak sahaja: `node render.js <folder> 3.4,8.7,28`.
 - `adegan.html` set, kamera, lakonan, papan akhir; `lukis.js` watak; `masa.py` jeda, sari kata, bunyi.
 - `assets/logo.png` dikeluarkan daripada foto papan menu. Gantikan dengan fail logo asal bila ada.
