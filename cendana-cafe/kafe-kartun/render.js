@@ -1,7 +1,7 @@
 // node render.js out.mp4            -> full silent video
 // node render.js outdir 1.5,8,20    -> stills
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
-const [,,out,only]=process.argv,FPS=30,N=900,W=4,MIME={'.js':'text/javascript','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
+const [,,out,only]=process.argv,FPS=30,N=process.env.VERSI==='ros'?1050:900,W=4,MIME={'.js':'text/javascript','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
 (async()=>{
  const srv=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(decodeURIComponent(q.url.split('?')[0])));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0,'127.0.0.1');
  await new Promise(r=>srv.on('listening',r));
